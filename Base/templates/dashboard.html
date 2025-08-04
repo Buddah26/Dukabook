@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DukaBook Dashboard</title>
+    <style>
+      
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .sidebar {
+            background: #2c3e50;
+            color: white;
+            width: 250px;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            top: 0;
+            left: -250px;
+            transition: all 0.3s ease-in-out;
+        }
+        .sidebar.show {
+            left: 0;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+        }
+         .sidebar a {
+         display: block;
+         color: white;
+         text-decoration: none;
+         padding: 12px 15px;
+         border-radius: 6px;
+         margin-bottom: 5px;
+         transition: background 0.3s, color 0.3s;
+      }
+
+/* Hover effect */
+     .sidebar a:hover {
+      background: #96a7b8;
+      color: #ecf0f1;
+    }
+
+/* Active link styling */
+       .sidebar a.active {
+        background: #1abc9c;
+        color: #fff;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 0;
+        }
+        .main-content {
+            flex-grow: 1;
+            margin-left: 0;
+            transition: margin-left 0.3s ease-in-out;
+            padding: 20px;
+            width: 100%;
+        }
+        .main-content.shifted {
+            margin-left: 250px;
+        }
+        .header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            text-align: left;
+            font-size: 20px;
+        }
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .stats-box {
+            display: inline-block;
+            width: 30%;
+            margin: 10px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .table-container {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn-view { background: #3498db; }
+        .btn-update { background: #2ecc71; }
+        .btn-delete { background: #e74c3c; }
+
+        @media screen and (max-width: 768px) {
+            .stats-box {
+                width: 100%;
+            }
+        }
+        html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9fafb;
+}
+
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9fafb;
+}
+a{
+    text-decoration: none;
+    color: in;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+
+    </style>
+</head>
+<body>
+<div class="header">
+    {% if request.user.is_authenticated %}
+        Hello, {{ request.user.username }}
+    {% else %}
+        You are not logged in.
+    {% endif %}
+</div>
+    <div class="sidebar" id="sidebar">
+        <h3>DukaBook Menu
+        </h3>
+        <a href="{% url 'dashboard' %}"> Dashboard</a>
+        <a href="{% url 'products'%}"> Products</a>
+        <a href="{% url 'add_combined'%}"> Sales</a>
+        {% if customer.id %}
+        <a href="{%url 'customer_report' customer.id%}">Reports</a>
+        {% else %}
+        <span style="color:gray;">No Report</span>
+        {% endif %}
+        <a href="#">Settings</a>
+        <a href="{% url 'logout' %}"> Logout</a>
+    </div>
+
+    <div class="main-content" id="main">
+        <div class="header">
+            <button class="toggle-btn" onclick="toggleSidebar()">☰</button> MENU
+        </div>
+
+        <div class="stats-box">Total Goods: {{ total_Goods }}</div>
+        <div class="stats-box">Sold out: {{ delivered }}</div>
+        <div class="stats-box">Remains: {{ pending }}</div>
+
+        <div class="table-container">
+            <h2>Customer Details</h2>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Good Purchased</th>
+                    <th>Phone</th>
+                    <th>Receipt No:</th>
+                    <th>Actions</th>
+                </tr>
+                  {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.Good_purchased }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.Receipt_No }}</td>
+                    <td><a href="{% url 'customer_report' customer.id %}"><button class="btn btn-view">View</button></a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="table-container">
+            <h2>Last Orders</h2>
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Customer Name</th>
+                    <th>Date Ordered</th>
+                    <th>Amount Paid</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.products }}</td>
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.date_added }}</td>
+                    <td>{{ order.total }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>
+                        <a href="{% url 'update_order' order.id %}" class="btn btn-update">Update</a>
+                        <a href="{% url 'delete_order' order.id %}" class="btn btn-delete">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main');
+            sidebar.classList.toggle('show');
+            main.classList.toggle('shifted');
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.querySelector(".sidebar");
+        const content = document.querySelector(".main-content");
+
+        if (sidebar && content) {
+        sidebar.style.height = "100vh";
+        content.style.overflowY = "auto";
+        }
+    });
+
+    </script>
+
+</body>
+</html>

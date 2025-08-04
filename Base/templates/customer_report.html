@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 30px;
+        }
+        h2, h3 {
+            color: #2c3e50;
+        }
+        .container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+        }
+        ul {
+            background: none;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            list-style: none;
+            max-width: none;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+        }
+        th {
+            background: #34495e;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        tr:hover {
+            background: #eaf6fb;
+        }
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            color: #15177a;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<h2>Customer Report</h2>
+
+<h3>Customer Details</h3>
+<ul>
+    <li><strong>Name:</strong> {{ customer.name }}</li>
+    <li><strong>Phone:</strong> {{ customer.phone }}</li>
+    <li><strong>Product Purchased:</strong> {{ customer.Good_purchased }}</li>
+    <li><strong>Receipt No:</strong> {{ customer.Receipt_No }}</li>
+</ul>
+
+<h3>Last Orders</h3>
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Date</th>
+        <th>Amount Paid</th>
+        <th>Status</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.products }}</td>
+        <td>{{ order.date_added }}</td>
+        <td>{{ order.total }}</td>
+        <td>{{ order.status }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No orders found for this customer.</td></tr>
+    {% endfor %}
+</table>
+<br>
+<td><a href="{% url 'dashboard'%}"><button class="btn btn-view">Back</button></a></td>
+</body>
+</html>
+

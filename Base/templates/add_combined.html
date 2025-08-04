@@ -1,0 +1,29 @@
+<form method="POST">
+    {% csrf_token %}
+    
+    <label>Customer Name</label>
+    {{ form.name }}
+    
+    <label>Phone</label>
+    {{ form.phone }}
+    
+    <label>Receipt Number</label>
+    {{ form.Receipt_No }}
+    
+    <label>Good Purchased</label>
+    {{ form.Good_purchased }}
+
+    <label>Product</label>
+    {{ form.products }}
+
+    <label>Total Amount</label>
+    {{ form.total }}
+
+    <label>Status</label>
+    {{ form.status }}
+
+    <label>Date</label>
+    {{ form.date_added }}
+
+    <button type="submit">Add to DukaBook</button>
+</form>

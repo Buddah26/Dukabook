@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Order - DukaBook</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            height: 100vh;
+        }
+        a{
+            color: rgb(193, 209, 223);
+        }
+
+        .left-section {
+            width: 40%;
+            background-color: #1f2937;
+            color: #fff;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-section h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #cbd5e0;
+        }
+
+        .right-section {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+        }
+
+        .form-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+            color: #374151;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #10b981;
+            border: none;
+            color: #fff;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body>
+    <div class="left-section">
+        <h1>Welcome to DukaBook</h1>
+        <p>
+            Stay on top of your sales by adding orders easily and quickly. 
+            The more you record, the better your business insight. 
+            You're building something real — one sale at a time.
+           
+        </p> <a href="{% url 'products' %}">Back</a>
+    </div>
+
+    <div class="right-section">
+        <div class="form-container">
+            <h2>Add New Order</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Add Order</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
